@@ -1,0 +1,22 @@
+{
+  "name": "altrverse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ALTRVERSE - a persistent multiplayer, AI-enhanced, text-based open-world RPG and civilization simulator. The world is the engine; the AI describes and talks, never decides state.",
+  "workspaces": [
+    "packages/*"
+  ],
+"scripts": {
+    "dev": "npm run build --workspace @altrverse/engine && npm run dev --workspace @altrverse/server",
+    "dev:web": "npm run dev --workspace @altrverse/web",
+    "build": "npm run build --workspace @altrverse/engine && npm run build --workspace @altrverse/server && npm run build --workspace @altrverse/web",
+    "typecheck": "npm run typecheck --workspace @altrverse/engine && npm run typecheck --workspace @altrverse/server && npm run typecheck --workspace @altrverse/web",
+    "test": "npm run build --workspace @altrverse/engine && npm run test --workspace @altrverse/engine && npm run test --workspace @altrverse/server",
+    "db:generate": "npm run db:generate --workspace @altrverse/server",
+    "db:migrate": "npm run db:migrate --workspace @altrverse/server",
+    "db:seed": "npm run db:seed --workspace @altrverse/server"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
